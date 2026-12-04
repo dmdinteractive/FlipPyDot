@@ -445,6 +445,14 @@ ANIMATIONS = {
                         {"id":"delay","label":"Speed","type":"range","min":0.02,"max":0.1,"step":0.01,"default":0.04}]),
 }
 
+# Generative (field-based) animations and the camera mirror live in their own
+# modules; they join the same registry so the editor, sequencer and preview
+# pick them up with no special cases.
+from generative import GENERATIVE
+from camera import CAMERA_ANIMATIONS
+ANIMATIONS.update(GENERATIVE)
+ANIMATIONS.update(CAMERA_ANIMATIONS)
+
 def list_animations():
     return [{"id":k,"name":v[1],"category":v[2],"params":v[3]} for k,v in ANIMATIONS.items()]
 

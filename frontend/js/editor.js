@@ -418,6 +418,16 @@ class ContentEditor {
                  step="${p.step}" value="${val}">
         </div>`;
       }
+      if (p.type === "select") {
+        return `<div class="ff">
+          <label class="fl">${esc(p.label)}</label>
+          <select class="fi" id="pp-${p.id}">
+            ${(p.options || []).map(([v, l]) =>
+              `<option value="${esc(v)}" ${String(v) === String(val) ? "selected" : ""}>${esc(l)}</option>`
+            ).join("")}
+          </select>
+        </div>`;
+      }
       return `<div class="ff">
         <label class="fl">${esc(p.label)}</label>
         <input type="text" class="fi" id="pp-${p.id}" value="${esc(val)}">

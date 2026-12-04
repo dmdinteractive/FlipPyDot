@@ -313,6 +313,13 @@ def api_animations():
     return jsonify({"animations": list_animations()})
 
 
+@app.route("/api/camera")
+def api_camera():
+    """Diagnostics for the Mirror animation: is the camera open, and if not, why."""
+    from camera import CAMERA
+    return jsonify(CAMERA.status())
+
+
 # ── Sequencer: playlist ───────────────────────────────────────────
 @app.route("/api/sequencer")
 def api_sequencer():
