@@ -819,3 +819,35 @@ body.drawer-open .drawer-scrim { opacity: 1; pointer-events: auto; }
   background: var(--surface2); padding: 1px 5px; color: var(--text);
   font-family: var(--f-mono);
 }
+
+/* ── Camera tab ─────────────────────────────────────────────── */
+.cam-layout { display: grid; grid-template-columns: minmax(300px, 600px) minmax(260px, 360px);
+              gap: 1.5rem; align-items: start; }
+@media (max-width: 900px) { .cam-layout { grid-template-columns: 1fr; } }
+.cam-view { margin-bottom: 0.9rem; }
+.cam-img-wrap { position: relative; background: var(--canvas-bg); aspect-ratio: 4 / 3;
+                display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.cam-img-wrap img { max-width: 100%; max-height: 100%; display: block; visibility: hidden; }
+.cam-img-msg { position: absolute; inset: 0; display: flex; align-items: center;
+               justify-content: center; color: var(--dim); font-family: var(--f-mono);
+               font-size: 0.7rem; letter-spacing: 0.1em; }
+.cam-view .canvas-wrap { padding: 4px; }
+.cam-view .canvas-wrap canvas { width: 100%; height: auto; display: block; image-rendering: pixelated; }
+.cam-presence { display: flex; align-items: center; gap: 8px; margin-top: 6px;
+                font-family: var(--f-mono); font-size: 0.6rem; color: var(--dim); }
+.cam-meter { position: relative; flex: 1; height: 6px; background: var(--surface2); }
+.cam-meter-fill { height: 100%; width: 0; background: var(--dim); transition: width 0.15s; }
+.cam-meter-fill.on { background: var(--text); }
+.cam-meter-mark { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #c0522f; }
+#cam-presence-val { min-width: 3.5em; text-align: right; }
+.cam-status { font-family: var(--f-mono); font-size: 0.65rem; color: var(--mid);
+              margin: 0.25rem 0 0.25rem; min-height: 1.2em; }
+.cam-settings .sh-sm { margin-top: 1rem; }
+.cam-settings .sh-sm:first-child { margin-top: 0; }
+.cam-fields .ff { margin-bottom: 0.6rem; }
+.cam-fields input[type=range] { width: 100%; }
+.cam-help { margin-top: 2px; line-height: 1.35; }
+.cam-dev-info { font-family: var(--f-mono); font-size: 0.62rem; margin: 6px 0 0; }
+.cam-dev-info > div:not(.ed-note):not(.src-err) { display: flex; justify-content: space-between;
+              border-bottom: 1px solid var(--surface2); padding: 2px 0; }
+.cam-dev-info span:first-child { color: var(--dim); letter-spacing: 0.1em; }

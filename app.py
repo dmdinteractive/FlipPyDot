@@ -313,11 +313,71 @@ def api_animations():
     return jsonify({"animations": list_animations()})
 
 
+# ── Camera ────────────────────────────────────────────────────────
 @app.route("/api/camera")
 def api_camera():
-    """Diagnostics for the Mirror animation: is the camera open, and if not, why."""
-    from camera import CAMERA
-    return jsonify(CAMERA.status())
+    """Settings, the form schema for the Camera tab, and live camera status."""
+    import camera
+    return jsonify({"settings": camera.get_settings(), "defaults": camera.DEFAULTS,
+                    "schema": camera.SCHEMA, "status": camera.CAMERA.status()})
+
+
+@app.route("/api/camera/settings", methods=["POST"])
+def api_camera_settings():
+    import camera
+    return jsonify({"success": True, "settings": camera.update_settings(body())})
+
+
+@app.route("/api/camera/reset", methods=["POST"])
+def api_camera_reset():
+    import camera
+    return jsonify({"success": True, "settings": camera.reset_settings()})
+
+
+@app.route("/api/camera/devices")
+def api_camera_devices():
+    import camera
+    return jsonify(camera.list_devices())
+
+
+@app.route("/api/camera/snapshot")
+def api_camera_snapshot():
+    """Raw camera image with the panel's crop marked — for aiming the camera."""
+    import camera
+    from flask import Response
+    try:
+        jpg = camera.snapshot_jpeg()
+    except ImportError:
+        jpg = None
+    if jpg is None:
+        return jsonify({"error": camera.CAMERA.error or "No camera frame"}), 503
+    return Response(jpg, mimetype="image/jpeg",
+                    headers={"Cache-Control": "no-store"})
+
+
+@app.route("/api/camera/preview")
+def api_camera_preview():
+    """One processed mirror frame, rendered without touching the panel."""
+    import camera
+    w, h = size()
+    dots, presence, present = camera.preview_frame(w, h)
+    st = camera.CAMERA.status()
+    if dots is None:
+        return jsonify({"success": False, "status": st,
+                        "error": st.get("error") or "No camera frame"})
+    return jsonify({"success": True, "bitmap": dots.astype(int).tolist(),
+                    "presence": round(presence * 100, 1), "present": present,
+                    "status": st})
+
+
+@app.route("/api/camera/start", methods=["POST"])
+def api_camera_start():
+    """Put the mirror on the panel now, until stopped."""
+    if sequencer.running:
+        sequencer.stop()
+    player.play({"kind": "animation", "animation": "mirror",
+                 "params": {"duration": 3600}}, duration=None, loop=True)
+    return jsonify({"success": True})
 
 
 # ── Sequencer: playlist ───────────────────────────────────────────

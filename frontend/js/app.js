@@ -55,6 +55,7 @@ function showTab(tab) {
   if (tab === "sources")   loadSources();
   if (tab === "variables") refreshVarGrid();
   if (tab === "effects")   loadFxList();
+  if (tab === "camera")    camEnter(); else camLeave();
 }
 
 function tickClock() {
